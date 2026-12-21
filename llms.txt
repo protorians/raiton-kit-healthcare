@@ -1,0 +1,57 @@
+# @raiton/kit-healthcare
+
+Patients, practitioners, appointments, encounters, FHIR, consent, e-prescriptions and teleconsultation.
+
+## Install
+
+```bash
+bun add @raiton/kit-healthcare
+bunx raiton kit-healthcare init --capabilities patients,practitioners,appointments,encounters,fhir,consent,prescriptions,teleconsultation
+```
+
+## Minimal usage
+
+```ts
+HEALTHCARE_PHI_REDACTION_REQUIRED
+```
+
+## Capabilities
+
+- `foundation` — Kernel, configuration, adapter, plugin, diagnostic, CLI, audit and events.
+- `patients` — Patient records, identities, contacts, history, allergies and GDPR erasure.
+- `practitioners` — Practitioners, specialties, schedules, qualifications and organizations.
+- `appointments` (requires patients, practitioners) — Availability slots, booking, conflicts, reschedule, cancel and completion.
+- `encounters` (requires appointments) — Clinical encounters, notes, observations, diagnoses, signing and amendments.
+- `fhir` (requires encounters) — FHIR resources, validation, storage and bundles.
+- `consent` (requires patients) — Consent purposes, grants, checks, withdrawal and evidence.
+- `prescriptions` (requires encounters) — Electronic prescriptions, dosage, allergies, interactions and dispensing.
+- `teleconsultation` (requires appointments) — Video sessions, waiting room, consent, tokens and fallback.
+
+## Surfaces
+
+- REST: guarded controller `/...` + `HEALTHCARE_HTTP_CONTRACTS`, public `/healthcare/health`.
+- CQRS: one command/query and handler per action (`healthcare.*`).
+- GraphQL: optional guarded resolver delegating to the same services.
+- MCP: `healthcare.*` tools per capability with scopes; agent tools alias.
+- Studio: `HEALTHCARE_STUDIO_RESOURCES`.
+- CLI: `raiton kit-healthcare init|seed|doctor|capabilities|generate`.
+- Jobs: `HEALTHCARE_JOBS`, `planKitHealthcareJobs(config)`.
+- Persistence: `KitHealthcareAdapter`, `MemoryKitHealthcareAdapter`, `planPersistence`, `writePersistence`.
+
+## Rules
+
+- Fail closed on invalid configuration, missing capabilities/dependencies/secrets, incomplete adapters and authorization.
+- Never cross tenant boundaries; foreign and absent records return not-found.
+- Use action dispatch or explicit service methods through the kernel; surfaces delegate to the same services.
+- No secret or unnecessary PII in events, audit metadata, errors or CLI output.
+- Optional `@raiton/*` peers are injected through hooks; never statically imported.
+
+## Errors
+
+Stable `HEALTHCARE_*` codes with French default messages, HTTP statuses and docs links: see `docs/errors.md` and `docs/errors.fr.md`.
+
+## Docs
+
+- `README.md` (English) and `README.fr.md` (French)
+- `docs/errors.md` / `docs/errors.fr.md`
+- `AGENTS.md`
