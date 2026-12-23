@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {KitHealthcareRuntime} from "../kernel.ts"
 import type {HealthcareContext} from "../types.ts"
 
@@ -16,9 +16,10 @@ function dataOf(data: any): Record<string, any> {
 }
 
 /** MCP tools of @raiton/kit-healthcare. Tools delegate to the same kernel services as REST, GraphQL and CLI. */
+@Hookable()
 @McpServer({
   name: "healthcare",
-  version: "0.1.0",
+  version: "0.1.0-beta.2",
   description: "Patients, practitioners, appointments, encounters, FHIR, consent, e-prescriptions and teleconsultation.",
   path: "/__raiton/mcp/healthcare",
   exposeDestructive: false,

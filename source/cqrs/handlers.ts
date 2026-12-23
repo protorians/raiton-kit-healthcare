@@ -1,5 +1,6 @@
 import "reflect-metadata"
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {KitHealthcareRuntime, type KitHealthcareKernel} from "../kernel.ts"
 import type {HealthcareContext} from "../types.ts"
 import * as C from "./contracts.ts"
@@ -17,6 +18,7 @@ function ctxOf(payload: Record<string, any>): HealthcareContext {
   }
 }
 
+@Hookable()
 @CommandHandler(C.PatientsCreateCommand)
 export class PatientsCreateCommandHandler {
   async handle(message: any) {
@@ -24,6 +26,7 @@ export class PatientsCreateCommandHandler {
       kernel().serviceFor("patients").execute("create", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.PatientsGetQuery)
 export class PatientsGetQueryHandler {
   async handle(message: any) {
@@ -31,6 +34,7 @@ export class PatientsGetQueryHandler {
       kernel().serviceFor("patients").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.PatientsListQuery)
 export class PatientsListQueryHandler {
   async handle(message: any) {
@@ -38,6 +42,7 @@ export class PatientsListQueryHandler {
       kernel().serviceFor("patients").execute("list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.PatientsUpdateCommand)
 export class PatientsUpdateCommandHandler {
   async handle(message: any) {
@@ -45,6 +50,7 @@ export class PatientsUpdateCommandHandler {
       kernel().serviceFor("patients").execute("update", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.PatientsEraseCommand)
 export class PatientsEraseCommandHandler {
   async handle(message: any) {
@@ -52,6 +58,7 @@ export class PatientsEraseCommandHandler {
       kernel().serviceFor("patients").execute("erase", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.PractitionersCreateCommand)
 export class PractitionersCreateCommandHandler {
   async handle(message: any) {
@@ -59,6 +66,7 @@ export class PractitionersCreateCommandHandler {
       kernel().serviceFor("practitioners").execute("create", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.PractitionersGetQuery)
 export class PractitionersGetQueryHandler {
   async handle(message: any) {
@@ -66,6 +74,7 @@ export class PractitionersGetQueryHandler {
       kernel().serviceFor("practitioners").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.PractitionersListQuery)
 export class PractitionersListQueryHandler {
   async handle(message: any) {
@@ -73,6 +82,7 @@ export class PractitionersListQueryHandler {
       kernel().serviceFor("practitioners").execute("list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.PractitionersUpdateCommand)
 export class PractitionersUpdateCommandHandler {
   async handle(message: any) {
@@ -80,6 +90,7 @@ export class PractitionersUpdateCommandHandler {
       kernel().serviceFor("practitioners").execute("update", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.AppointmentsAvailabilityQuery)
 export class AppointmentsAvailabilityQueryHandler {
   async handle(message: any) {
@@ -87,6 +98,7 @@ export class AppointmentsAvailabilityQueryHandler {
       kernel().serviceFor("appointments").execute("availability", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.AppointmentsBookCommand)
 export class AppointmentsBookCommandHandler {
   async handle(message: any) {
@@ -94,6 +106,7 @@ export class AppointmentsBookCommandHandler {
       kernel().serviceFor("appointments").execute("book", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.AppointmentsConfirmCommand)
 export class AppointmentsConfirmCommandHandler {
   async handle(message: any) {
@@ -101,6 +114,7 @@ export class AppointmentsConfirmCommandHandler {
       kernel().serviceFor("appointments").execute("confirm", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.AppointmentsRescheduleCommand)
 export class AppointmentsRescheduleCommandHandler {
   async handle(message: any) {
@@ -108,6 +122,7 @@ export class AppointmentsRescheduleCommandHandler {
       kernel().serviceFor("appointments").execute("reschedule", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.AppointmentsCancelCommand)
 export class AppointmentsCancelCommandHandler {
   async handle(message: any) {
@@ -115,6 +130,7 @@ export class AppointmentsCancelCommandHandler {
       kernel().serviceFor("appointments").execute("cancel", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.AppointmentsCompleteCommand)
 export class AppointmentsCompleteCommandHandler {
   async handle(message: any) {
@@ -122,6 +138,7 @@ export class AppointmentsCompleteCommandHandler {
       kernel().serviceFor("appointments").execute("complete", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.AppointmentsGetQuery)
 export class AppointmentsGetQueryHandler {
   async handle(message: any) {
@@ -129,6 +146,7 @@ export class AppointmentsGetQueryHandler {
       kernel().serviceFor("appointments").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.AppointmentsListQuery)
 export class AppointmentsListQueryHandler {
   async handle(message: any) {
@@ -136,6 +154,7 @@ export class AppointmentsListQueryHandler {
       kernel().serviceFor("appointments").execute("list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.EncountersStartCommand)
 export class EncountersStartCommandHandler {
   async handle(message: any) {
@@ -143,6 +162,7 @@ export class EncountersStartCommandHandler {
       kernel().serviceFor("encounters").execute("start", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.EncountersUpdateCommand)
 export class EncountersUpdateCommandHandler {
   async handle(message: any) {
@@ -150,6 +170,7 @@ export class EncountersUpdateCommandHandler {
       kernel().serviceFor("encounters").execute("update", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.EncountersSignCommand)
 export class EncountersSignCommandHandler {
   async handle(message: any) {
@@ -157,6 +178,7 @@ export class EncountersSignCommandHandler {
       kernel().serviceFor("encounters").execute("sign", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.EncountersAmendCommand)
 export class EncountersAmendCommandHandler {
   async handle(message: any) {
@@ -164,6 +186,7 @@ export class EncountersAmendCommandHandler {
       kernel().serviceFor("encounters").execute("amend", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.EncountersGetQuery)
 export class EncountersGetQueryHandler {
   async handle(message: any) {
@@ -171,6 +194,7 @@ export class EncountersGetQueryHandler {
       kernel().serviceFor("encounters").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.FhirGenerateCommand)
 export class FhirGenerateCommandHandler {
   async handle(message: any) {
@@ -178,6 +202,7 @@ export class FhirGenerateCommandHandler {
       kernel().serviceFor("fhir").execute("generate", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.FhirValidateCommand)
 export class FhirValidateCommandHandler {
   async handle(message: any) {
@@ -185,6 +210,7 @@ export class FhirValidateCommandHandler {
       kernel().serviceFor("fhir").execute("validate", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.FhirStoreCommand)
 export class FhirStoreCommandHandler {
   async handle(message: any) {
@@ -192,6 +218,7 @@ export class FhirStoreCommandHandler {
       kernel().serviceFor("fhir").execute("store", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.FhirGetQuery)
 export class FhirGetQueryHandler {
   async handle(message: any) {
@@ -199,6 +226,7 @@ export class FhirGetQueryHandler {
       kernel().serviceFor("fhir").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.FhirListQuery)
 export class FhirListQueryHandler {
   async handle(message: any) {
@@ -206,6 +234,7 @@ export class FhirListQueryHandler {
       kernel().serviceFor("fhir").execute("list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.FhirBundleCommand)
 export class FhirBundleCommandHandler {
   async handle(message: any) {
@@ -213,6 +242,7 @@ export class FhirBundleCommandHandler {
       kernel().serviceFor("fhir").execute("bundle", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.ConsentGrantCommand)
 export class ConsentGrantCommandHandler {
   async handle(message: any) {
@@ -220,6 +250,7 @@ export class ConsentGrantCommandHandler {
       kernel().serviceFor("consent").execute("grant", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.ConsentWithdrawCommand)
 export class ConsentWithdrawCommandHandler {
   async handle(message: any) {
@@ -227,6 +258,7 @@ export class ConsentWithdrawCommandHandler {
       kernel().serviceFor("consent").execute("withdraw", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.ConsentCheckQuery)
 export class ConsentCheckQueryHandler {
   async handle(message: any) {
@@ -234,6 +266,7 @@ export class ConsentCheckQueryHandler {
       kernel().serviceFor("consent").execute("check", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.ConsentListQuery)
 export class ConsentListQueryHandler {
   async handle(message: any) {
@@ -241,6 +274,7 @@ export class ConsentListQueryHandler {
       kernel().serviceFor("consent").execute("list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.PrescriptionsCreateCommand)
 export class PrescriptionsCreateCommandHandler {
   async handle(message: any) {
@@ -248,6 +282,7 @@ export class PrescriptionsCreateCommandHandler {
       kernel().serviceFor("prescriptions").execute("create", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.PrescriptionsCheckInteractionsQuery)
 export class PrescriptionsCheckInteractionsQueryHandler {
   async handle(message: any) {
@@ -255,6 +290,7 @@ export class PrescriptionsCheckInteractionsQueryHandler {
       kernel().serviceFor("prescriptions").execute("check-interactions", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.PrescriptionsDispenseCommand)
 export class PrescriptionsDispenseCommandHandler {
   async handle(message: any) {
@@ -262,6 +298,7 @@ export class PrescriptionsDispenseCommandHandler {
       kernel().serviceFor("prescriptions").execute("dispense", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.PrescriptionsCancelCommand)
 export class PrescriptionsCancelCommandHandler {
   async handle(message: any) {
@@ -269,6 +306,7 @@ export class PrescriptionsCancelCommandHandler {
       kernel().serviceFor("prescriptions").execute("cancel", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.PrescriptionsListQuery)
 export class PrescriptionsListQueryHandler {
   async handle(message: any) {
@@ -276,6 +314,7 @@ export class PrescriptionsListQueryHandler {
       kernel().serviceFor("prescriptions").execute("list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.TeleconsultationStartCommand)
 export class TeleconsultationStartCommandHandler {
   async handle(message: any) {
@@ -283,6 +322,7 @@ export class TeleconsultationStartCommandHandler {
       kernel().serviceFor("teleconsultation").execute("start", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.TeleconsultationJoinCommand)
 export class TeleconsultationJoinCommandHandler {
   async handle(message: any) {
@@ -290,6 +330,7 @@ export class TeleconsultationJoinCommandHandler {
       kernel().serviceFor("teleconsultation").execute("join", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.TeleconsultationFallbackCommand)
 export class TeleconsultationFallbackCommandHandler {
   async handle(message: any) {
@@ -297,6 +338,7 @@ export class TeleconsultationFallbackCommandHandler {
       kernel().serviceFor("teleconsultation").execute("fallback", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.TeleconsultationEndCommand)
 export class TeleconsultationEndCommandHandler {
   async handle(message: any) {
@@ -304,6 +346,7 @@ export class TeleconsultationEndCommandHandler {
       kernel().serviceFor("teleconsultation").execute("end", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.TeleconsultationGetQuery)
 export class TeleconsultationGetQueryHandler {
   async handle(message: any) {
